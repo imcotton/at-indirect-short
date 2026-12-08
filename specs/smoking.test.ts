@@ -31,7 +31,7 @@ const post = client.index.$post;
 
 const go = (id = '') => '/go/'.concat(id);
 
-const text: (p: Promise<Response>) => Promise<string>
+const text: (p: Promise<{ text(): Promise<string> }>) => Promise<string>
 = p => p.then(r => r.text());
 
 
