@@ -6,7 +6,6 @@ import { setCookie } from 'hono/cookie';
 import { csrf } from 'hono/csrf';
 import { bodyLimit } from 'hono/body-limit';
 import { HTTPException } from 'hono/http-exception';
-import { vValidator } from '@hono/valibot-validator';
 
 import type { Encoder } from './encoder/index.ts';
 import type { AdapterGen } from './adapter/index.ts';
@@ -18,7 +17,7 @@ import { collection } from './assets.ts';
 
 import { noop, csp, cached, register,
     error_hook, v_create, v_code_slugify, v_optional_signing_back, read_var,
-    UUIDv4, UUIDv5_URL, compose_signing_url, calc_fingerprint,
+    vValidator, UUIDv4, UUIDv5_URL, compose_signing_url, calc_fingerprint,
     nmap, nothing, slugify, exception, challenge_, duration,
 } from './utils.ts';
 

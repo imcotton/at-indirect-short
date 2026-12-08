@@ -1,9 +1,10 @@
-import type { Env, Hono, MiddlewareHandler, Context } from 'hono';
+import type { Env, Hono, MiddlewareHandler, Context, ValidationTargets } from 'hono';
 import { cache } from 'hono/cache';
 import { getCookie } from 'hono/cookie';
 import { createMiddleware } from 'hono/factory';
 import { HTTPException } from 'hono/http-exception';
 import { secureHeaders } from 'hono/secure-headers';
+import { validator } from 'hono/validator';
 
 import * as b64 from '@std/encoding/base64';
 import * as hex from '@std/encoding/hex';
@@ -505,6 +506,39 @@ export function error_hook <
 }
 
 
+
+export function vValidator <
+
+    const T extends v.GenericSchema | v.GenericSchemaAsync,
+    Target extends keyof ValidationTargets,
+
+> (
+
+        target: Target,
+        schema: T,
+        hook?: (result: v.SafeParseResult<T>) => void,
+
+) {
+
+    return validator(target, async function (value) {
+
+        const result = await v.safeParseAsync(schema, value);
+
+        if (result.success !== true) {
+
+            hook?.(result);
+
+            throw new HTTPException(400, {
+                message: result.issues[0].message,
+            });
+
+        }
+
+        return result.output;
+
+    });
+
+}
 
 
 
